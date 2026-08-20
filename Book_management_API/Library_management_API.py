@@ -1,7 +1,10 @@
-from fastapi import FastAPI, status, HTTPException, Header, Depends
+from fastapi import FastAPI, status, HTTPException, Depends
 from pydantic import BaseModel, Field
 from fastapi.security import APIKeyHeader
+from dotenv import load_dotenv
+import os
 
+load_dotenv()
 
 class BookCreate(BaseModel):
     title : str = Field(min_length= 2, max_length=120)
@@ -32,8 +35,7 @@ class BookResponse(BaseModel):
 books: dict[int, "BookResponse"] = {}
 id_counter = 0  
 
-API_KEY = "secret_key"
-
+API_KEY = os.getenv("BOOK_API")
 # defines the header scheme so it shows up in Swagger docs
 api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
 
